@@ -1,0 +1,17 @@
+CREATE TABLE Courses (
+    CourseId INT IDENTITY(1,1) PRIMARY KEY,
+    Title NVARCHAR(200) NOT NULL,
+    Level NVARCHAR(50) NOT NULL,
+    CreatedAt DATETIME2 DEFAULT SYSUTCDATETIME()
+);
+
+
+CREATE TABLE Enrollments (
+    EnrollmentId INT IDENTITY(1,1) PRIMARY KEY,
+    UserEmail NVARCHAR(200) NOT NULL,
+    CourseId INT NOT NULL,
+    Status NVARCHAR(50) NOT NULL DEFAULT 'Enrolled',
+    EnrolledAt DATETIME2 DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT FK_Enrollments_Courses FOREIGN KEY (CourseId) REFERENCES Courses(CourseId)
+);
+``
